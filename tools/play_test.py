@@ -1,4 +1,4 @@
-# A whole mission in a real browser: a pair of automatic hands plays, pictures are taken at every stage.  py -X utf8 tools/play_test.py uban|bazr|ofisi [speed] [tier]
+# A whole mission in a real browser: a pair of automatic hands plays, pictures are taken at every stage.  py -X utf8 tools/play_test.py uban|bazr|ofisi [speed] [tier] [url]
 import sys, pathlib, time
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).parent.parent; OUT = ROOT/'tools/shots'; OUT.mkdir(exist_ok=True); m = sys.argv[1]; speed = float(sys.argv[2]) if len(sys.argv) > 2 else 3; tier = sys.argv[3] if len(sys.argv) > 3 else 'mid'
@@ -6,7 +6,7 @@ err = []
 with sync_playwright() as p:
     b = p.chromium.launch(headless=True, args=['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--mute-audio']); pg = b.new_page(viewport={'width':1280,'height':720}); pg.set_default_timeout(15000)
     pg.on('console', lambda x: err.append(x.text[:300]) if x.type in ('error','warning') else None); pg.on('pageerror', lambda e: err.append((e.stack or str(e))[:600]))
-    pg.goto((ROOT/'dist/index.html').as_uri()); pg.wait_for_function('window.__game?.ready'); pg.fill('#who', 'ტესტი'); pg.click('#nameForm button')
+    pg.goto(next((a for a in sys.argv if '://' in a), (ROOT/'dist/index.html').as_uri())); pg.wait_for_function('window.__game?.ready'); pg.fill('#who', 'ტესტი'); pg.click('#nameForm button')
     pg.evaluate("([m,t])=>{__game.store.opt.gfx=t;__game.ui.on.opt();__game.ui.on.set({map:m,bots:2})}", [m, tier]); pg.click('#play'); pg.wait_for_function('__game.screen==="play"'); pg.evaluate((ROOT/'tools/auto.js').read_text(encoding='utf8'))
     # the clock of the page runs faster: several steps of the rules for one picture
     pg.evaluate("""s=>{const g=__game,G=g.G,st=G.step.bind(G);window.__log=[];G.step=(dt)=>{const n=Math.max(1,Math.round(s));for(let i=0;i<n&&g.G?.M;i++){if(i)g.me.step(dt,g.inp.read());st(dt)}const S=g.G?.M?.S;if(S&&S.k+S.n!==window.__k){window.__k=S.k+S.n;__log.push([S.k,S.n,Math.round(S.time),g.G.M.P.map(p=>p.hp|0).join('/')])}}}""", speed)
