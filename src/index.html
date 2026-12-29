@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ka"><head><meta charset="utf-8"><title>ბოლო მარშრუტკა</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101619"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="ზომბების თამაში ბრაუზერში: მარტო ან მეგობრებთან ერთად, მხოლოდ სახელით."><meta property="og:title" content="ბოლო მარშრუტკა"><meta property="og:description" content="გაუძელი ტალღებს და მიასწარი ბოლო მარშრუტკას. მარტო ან ბმულით, ოთხ კაცამდე."><meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<style>/*FONTS*/
+/*CSS*/</style></head>
+<body data-screen="name">
+<div id="stage"></div>
+
+<main id="name" class="screen">
+  <h1><canvas class="led" id="ledName" role="img" aria-label="ბოლო მარშრუტკა"></canvas></h1>
+  <form id="nameForm" class="slip" autocomplete="off">
+    <label for="who">რა გქვია?</label>
+    <div class="line"><input id="who" name="who" maxlength="16" autocomplete="off" spellcheck="false" enterkeyhint="go"><button class="go" type="submit">შესვლა</button></div>
+    <p id="nameNote">მეილი და პაროლი არ სჭირდება.</p>
+  </form>
+</main>
+
+<main id="home" class="screen">
+  <header><canvas class="led" id="ledHome" role="img" aria-label="ბოლო მარშრუტკა"></canvas><div class="topright"><button class="plain" id="rename" title="სახელის შეცვლა"></button><button class="plain" id="toOpt">პარამეტრები</button></div></header>
+  <section id="routes" aria-label="მარშრუტი">
+    <div id="routeList" role="radiogroup" aria-label="მარშრუტი"></div>
+    <div class="pick"><span id="lMode">თამაში</span><div class="seg" id="segMode" role="radiogroup" aria-labelledby="lMode"></div></div>
+    <div class="pick"><span id="lDiff">სირთულე</span><div class="seg" id="segDiff" role="radiogroup" aria-labelledby="lDiff"></div></div>
+    <div class="pick"><span id="lBots">დამხმარე კომპიუტერი</span><div class="seg" id="segBots" role="radiogroup" aria-labelledby="lBots"></div></div>
+    <p id="setNote"></p>
+  </section>
+  <div id="queue" role="radiogroup" aria-label="გმირი"></div>
+  <section id="hero" aria-label="გმირი და იარაღი">
+    <h2 id="heroName"></h2>
+    <dl id="skills"></dl>
+    <div id="guns" role="radiogroup" aria-label="იარაღი"></div>
+    <dl id="gunFacts"></dl>
+  </section>
+  <footer><div id="room"></div><div class="acts"><button class="second" id="withFriends">მეგობრებთან ერთად</button><button class="go" id="play">თამაში</button></div></footer>
+</main>
+
+<div id="load" class="cover" hidden><canvas class="led" id="ledLoad" role="img"></canvas><div id="loadPlate"></div><dl class="keys" id="loadKeys"></dl></div>
+
+<div id="hud" hidden>
+  <canvas class="led" id="ledTop" role="img"></canvas><div id="meter"><i></i></div><div id="say" role="status"></div>
+  <ul id="squad"></ul><canvas id="radar" aria-hidden="true"></canvas>
+  <div id="cross" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div><svg id="mark" viewBox="-20 -20 40 40" aria-hidden="true"><path d="M-14-14-6-6M14-14 6-6M-14 14-6 6M14 14 6 6"/></svg><svg id="ring" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="24"/></svg><div id="arcs" aria-hidden="true"></div>
+  <div id="spots" aria-hidden="true"></div><div id="ask"></div>
+  <div id="mine"><div class="hp"><b id="hpNum"></b><div class="bar"><i id="hpBar"></i></div></div><div id="have"></div></div>
+  <div id="dials"><div class="dial" id="dQ"><svg viewBox="-25 -25 50 50"><circle r="21"/><circle r="21" class="f"/></svg><b>Q</b><span></span></div><div class="dial big" id="dE"><svg viewBox="-25 -25 50 50"><circle r="21"/><circle r="21" class="f"/></svg><b>E</b><span></span></div><div class="dial" id="dG"><svg viewBox="-25 -25 50 50"><circle r="21"/><circle r="21" class="f"/></svg><b>G</b><span></span></div></div>
+  <div id="ammo"><b id="mag"></b><span id="magAll"></span><small id="gunName"></small></div>
+  <div id="fps"></div>
+  <div id="touch"><div id="tMove"></div><div id="stick"><i></i></div><div id="tLook"></div>
+    <button data-k="fire" aria-label="სროლა"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg></button><button data-k="aim" aria-label="დამიზნება"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M7 12h10"/></svg></button><button data-k="roll" aria-label="გაგორება"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 1 3 5.7M5 20v-4h4"/></svg></button><button data-k="reload" aria-label="გადატენვა"><svg viewBox="0 0 24 24"><path d="M8 3h8v14H8zM10 21h4M8 8h8M8 12h8"/></svg></button><button data-k="melee" aria-label="ტაფა"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 7 7"/></svg></button><button data-k="q" aria-label="პირველი უნარი">Q</button><button data-k="e" aria-label="მთავარი უნარი">E</button><button data-k="nade" aria-label="ყუმბარა">G</button><button data-k="use" id="tUse" aria-label="მოქმედება" hidden></button><button data-k="pause" aria-label="პაუზა"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button data-k="table" aria-label="გუნდი"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
+</div>
+<div id="red" aria-hidden="true"></div>
+
+<div id="cards" class="cover" hidden role="dialog" aria-label="ამანათი"><h2 id="cardsHead"></h2><div id="cardRow"></div><p id="cardsNote"></p></div>
+<div id="table" hidden></div>
+<div id="click" hidden><p>დააწკაპუნე და გააგრძელე</p></div>
+<div id="pause" class="cover" hidden role="dialog" aria-label="პაუზა"><div class="slip"><h2 id="pauseHead">პაუზა</h2><div class="col"><button class="go" id="resume">გაგრძელება</button><button class="second" id="pauseOpt">პარამეტრები</button><button class="second" id="leave">გასვლა</button></div><dl class="keys" id="pauseKeys"></dl></div></div>
+<div id="end" class="cover" hidden role="dialog" aria-label="შედეგი"><div id="ticket"></div></div>
+<div id="opt" class="cover" hidden role="dialog" aria-label="პარამეტრები"><form class="slip" id="optForm"></form></div>
+<div id="friends" class="cover" hidden role="dialog" aria-label="მეგობრებთან ერთად"><div class="slip"></div></div>
+<div id="turn"><p>გადააბრუნე ტელეფონი გვერდულად</p></div>
+<div id="toast" role="status" hidden></div>
+<noscript>თამაშს JavaScript სჭირდება.</noscript>
+<script>/*JS*/</script>
+</body></html>
